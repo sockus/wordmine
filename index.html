@@ -431,7 +431,7 @@ function courseMapV(){
 }
 function exState(les){const v=V.co;if(v.id!==les.id||!v.st){v.id=les.id;v.st=les.q.map(q=>({done:false,ok:false,val:'',pick:[],sh:q[0]==='ord'?shuf(q[2].map((_,i)=>i)):null}))}return v.st}
 function exHtml(les,q,i,st){
- const s=st[i],res=s.done?`<p class=${s.ok?'ok':'bad'}><b>${s.ok?UK.right:UK.wrong}</b>${!s.ok?' '+UK.answer+': <b>'+esc(q[0]==='mc'?q[2][q[3]]:q[0]==='gap'?q[2][0]:joinW(q[2],L()))+'</b>.':''} ${q[0]==='ord'?(q[3]||''):(q[4]||'')}</p>`:'';
+ const s=st[i],res=s.done?`<p class=${s.ok?'ok':'bad'}><b>${s.ok?UK.right:UK.wrong}</b>${!s.ok?' '+UK.answer+': <b>'+esc(q[0]==='mc'?q[2][q[3]]:q[0]==='gap'?q[2][0]:joinW(q[2],L()))+'</b>'+(/[.!?。！？]$/.test(q[0]==='mc'?q[2][q[3]]:q[0]==='gap'?q[2][0]:joinW(q[2],L()))?'':'.'):''} ${q[0]==='ord'?(q[3]||''):(q[4]||'')}</p>`:'';
  const num=`<div class=mu style="font-size:13px">${i+1}/${les.q.length}</div>`;
  if(q[0]==='mc')return `<div class=ex>${num}<p class=qq>${q[1]}</p>${q[2].map((o,j)=>`<button class="opt ${s.done?(j===q[3]?'right':String(j)===s.val?'wrong':''):''}" data-a=coMc data-i=${i} data-o=${j} ${s.done?'disabled':''}>${esc(o)}</button>`).join('')}${res}</div>`;
  if(q[0]==='gap')return `<div class=ex>${num}<p class=qq>${esc(q[1]).replace('___','<span class=gapmark>___</span>')}${q[3]?` <span class=mu>(${esc(q[3])})</span>`:''}</p><div class=row><input class=gapin data-i=${i} value="${esc(s.val)}" ${s.done?'disabled':''} autocapitalize=off autocomplete=off spellcheck=false style="flex:1 1 160px"><button class=p data-a=coGap data-i=${i} ${s.done?'disabled':''}>${UK.check}</button></div>${res}</div>`;
@@ -444,7 +444,7 @@ function blockHtml(b){
  if(b[0]==='p')return `<p>${b[1]}</p>`;
  if(b[0]==='n')return `<div class=tip>${b[1]}</div>`;
  if(b[0]==='t')return `<div class=scroll><table>${b[1].map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`;
- if(b[0]==='x')return `<div class=exs>${b[1].map(e=>`<div class=exl><button class=say data-a=coSay data-t="${esc(e[0])}" aria-label="${UK.listen}">🔊</button><div><div class=tg>${esc(e[0])}</div>${e.length>2?`<div class=py>${esc(e[1])}</div>`:''}<div class=mu>${esc(e[e.length-1])}</div></div></div>`).join('')}</div>`;
+ if(b[0]==='x')return `<div class=exs>${b[1].map(e=>`<div class=exl><button class=say data-a=coSay data-t="${esc(e[0])}" aria-label="${UK.listen}">🔊</button><div><div class=tg lang="${L()}">${esc(e[0])}</div>${e.length>2?`<div class=py>${esc(e[1])}</div>`:''}<div class=mu>${esc(e[e.length-1])}</div></div></div>`).join('')}</div>`;
  return '';
 }
 function lessonV(){
