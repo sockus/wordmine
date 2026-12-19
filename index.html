@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordmine</title>
+<meta name="theme-color" content="#f8c8da">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wordmine">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff7fa;--ink:#3a1f2b;--mu:#8a5f71;--main:#b9446f;--onmain:#fff;--head:#f8c8da;--headink:#4a2032;--main2:#fde3ec;--acc:#d4568a;--learn:#ffe3b3;--new:#fbd3e2;--card:#ffeef4;--line:#f3cfdc;--ok:#2e9b62;--no:#d93a4a}
+@media (prefers-color-scheme:dark){:root{--bg:#2a1820;--ink:#fde8f0;--mu:#d4a9bb;--main:#e989ad;--onmain:#2a1820;--head:#5a2f42;--headink:#fde8f0;--main2:#4a2737;--acc:#f08fb3;--learn:#6b4a1c;--new:#6a3550;--card:#361f2a;--line:#55303f}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:.2em 0 .4em}h1{font-size:clamp(30px,6vw,46px);font-weight:800}h2{font-size:24px}h3{font-size:18px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;cursor:pointer;font-weight:500}
+button.p{background:var(--main);border-color:var(--main);color:var(--onmain)}button.a{background:var(--main);border-color:var(--main);color:var(--onmain)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.w:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input,textarea{border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;width:100%}
+.mu{color:var(--mu)}small{font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--head);color:var(--headink);padding:18px 0 0}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header .brand{font-weight:800;font-size:22px;letter-spacing:-.01em}
+header select{width:auto;background:rgba(255,255,255,.45);border-color:rgba(0,0,0,.12);color:var(--headink);padding:6px 10px}
+header select option{color:#3a1f2b}
+@media (prefers-color-scheme:dark){header select{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}}
+nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+nav button{border:0;border-radius:12px 12px 0 0;background:transparent;color:var(--headink);opacity:.75;padding:10px 16px}
+nav button.on{background:var(--bg);color:var(--ink);opacity:1}
+</style>
+<header><div class="wrap">
+ <div class="top"><span class="brand">Wordmine</span><span class="row"><select id="langSel" aria-label="Language you are learning"></select></span></div>
+ <nav id="nav"><button data-v="mine" class="on">Mine</button><button data-v="review">Review</button><button data-v="learn">Learn</button><button data-v="words">Words</button><button data-v="setup">Setup</button></nav>
+</div></header>
+<style>
+.reader{font-size:20px;line-height:1.9;background:var(--card);border-radius:18px;padding:18px 20px;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.w{cursor:pointer;border-radius:6px;padding:1px 2px;margin:0 -1px}
+.w.n{background:var(--new)}.w.l{background:var(--learn)}.w.k{background:none}.w.sel{outline:2px solid var(--acc)}
+.meter{display:flex;align-items:center;gap:12px;margin:10px 0}.meter b{font-size:34px;font-weight:800;color:var(--main)}
+.bar{height:10px;background:var(--line);border-radius:8px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--main)}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:3px solid var(--main);box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:48vh;overflow:auto;z-index:20;padding:16px 0 calc(16px + env(safe-area-inset-bottom))}
+.sheet .hw{font-size:30px;font-weight:800}.sheet .pos{color:var(--mu);font-size:14px}
+.tag{display:inline-block;background:var(--main2);border-radius:8px;padding:2px 8px;font-size:13px;margin:2px}
+.lib button{text-align:left;width:100%;margin:4px 0}
+.fc{text-align:center;padding:28px 18px}.fc .big{font-size:40px;font-weight:800}.fc .sent{font-size:18px;margin-top:10px}.fc mark{background:var(--learn);color:inherit;border-radius:4px;padding:0 3px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,transparent)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--main2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;max-width:90vw}
+.list td{font-size:15px}.pill{border-radius:999px;padding:2px 10px;font-size:13px;background:var(--main2)}
+.big-n{font-size:40px;font-weight:800;color:var(--main);line-height:1}
+.scroll{overflow-x:auto}
+</style>
+<main class="wrap" id="app"><p class="mu">Loading…</p></main>
+<div id="sheet"></div>
+<script>
+{
+/* ---------- languages ---------- */
+const LANGS=[['es','Spanish'],['fr','French'],['de','German'],['it','Italian'],['pt','Portuguese'],['nl','Dutch'],['sv','Swedish'],['no','Norwegian'],['da','Danish'],['fi','Finnish'],['pl','Polish'],['cs','Czech'],['sk','Slovak'],['ru','Russian'],['uk','Ukrainian'],['be','Belarusian'],['bg','Bulgarian'],['sr','Serbian'],['hr','Croatian'],['sl','Slovenian'],['ro','Romanian'],['hu','Hungarian'],['el','Greek'],['tr','Turkish'],['ar','Arabic'],['he','Hebrew'],['fa','Persian'],['hi','Hindi'],['ur','Urdu'],['bn','Bengali'],['zh','Chinese (Mandarin)'],['ja','Japanese'],['ko','Korean'],['vi','Vietnamese'],['th','Thai'],['id','Indonesian'],['ms','Malay'],['tl','Tagalog'],['sw','Swahili'],['lt','Lithuanian'],['lv','Latvian'],['et','Estonian'],['ka','Georgian'],['hy','Armenian'],['ca','Catalan'],['eu','Basque'],['ga','Irish'],['cy','Welsh'],['is','Icelandic'],['en','English']];
+const NAT=[['en','English'],['de','German'],['es','Spanish'],['fr','French'],['it','Italian'],['pt','Portuguese'],['pl','Polish'],['ru','Russian'],['uk','Ukrainian'],['tr','Turkish'],['nl','Dutch'],['ar','Arabic'],['zh','Chinese'],['ja','Japanese']];
+const LN=c=>(LANGS.find(x=>x[0]===c)||NAT.find(x=>x[0]===c)||[c,c])[1];
+const LEVELS=['A1','A2','B1','B2','C1','C2'];
+
+/* ---------- state ---------- */
+const blank=()=>({lang:'',native:'en',email:'',backupAt:0,words:{},cards:[],texts:[],dict:{},learn:{},test:{}});
+let S=blank(),V={v:'mine'},loaded=false,saveT=null;
+const L=()=>S.lang;
+const W=()=>S.words[L()]||(S.words[L()]={});
+const LS=()=>S.learn[L()]||(S.learn[L()]={});
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+const to=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const now=()=>Date.now(),DAY=864e5;
+const norm=w=>String(w||'').toLocaleLowerCase(L()||undefined).normalize('NFC').replace(/[\u0301\u0300]/g,'').replace(/[’ʼ]/g,"'");
+function save(){if(!loaded)return;clearTimeout(saveT);saveT=setTimeout(async()=>{
+ // keep the dictionary cache small
+ const k=Object.keys(S.dict);if(k.length>600)for(const x of k.slice(0,k.length-600))delete S.dict[x];
+ try{localStorage.setItem('wordmine',JSON.stringify(S))}catch(e){toast('Saving did not work – your browser storage may be full. Save a backup in Setup.')}},600)}
+
+/* ---------- words in a text ---------- */
+let SEG=null;function seg(){try{SEG=new Intl.Segmenter(L()||undefined,{granularity:'word'})}catch(e){SEG=null}}
+function tokens(text){
+ if(SEG)return [...SEG.segment(text)].map(s=>({t:s.segment,w:!!s.isWordLike&&/\p{L}/u.test(s.segment)}));
+ return text.split(/(\p{L}[\p{L}\p{M}'’-]*)/u).filter(Boolean).map(t=>({t,w:/^\p{L}/u.test(t)}));
+}
+const stOf=f=>W()[norm(f)]||'n';
+function sentenceAround(text,idx){
+ const end=/[.!?…\n。！？]/;let a=idx,b=idx;while(a>0&&!end.test(text[a-1]))a--;while(b<text.length&&!end.test(text[b]))b++;
+ return text.slice(a,Math.min(text.length,b+1)).trim();
+}
+function parseSubs(raw,name){
+ if(/\.(srt|vtt)$/i.test(name)||/-->/.test(raw)){
+  return raw.replace(/\r/g,'').split(/\n\n+/).map(b=>b.split('\n').filter(l=>!/^\d+$/.test(l.trim())&&!/-->/.test(l)&&!/^WEBVTT/.test(l)&&!/^(NOTE|STYLE|Kind:|Language:)/.test(l)).join(' ').replace(/<[^>]+>/g,'').replace(/\{[^}]+\}/g,'').trim()).filter(Boolean).join('\n');
+ }
+ return raw;
+}
+
+/* ---------- dictionaries (free, no account) ---------- */
+// Meanings: English Wiktionary (CORS-enabled REST API). Translations: MyMemory (free, about 5000 characters a day).
+// Wiktionary keeps Serbian, Croatian and Bosnian under one "Serbo-Croatian" entry (code sh), and Norwegian under Bokmål (nb).
+const WIKT_CODE={no:'nb',sr:'sh',hr:'sh',bs:'sh'};
+const WIKT_NAME={no:'Norwegian Bokmål',sr:'Serbo-Croatian',hr:'Serbo-Croatian',bs:'Serbo-Croatian',zh:'Chinese'};
+const wiktName=()=>WIKT_NAME[L()]||LN(L()).split(' (')[0];
+// stress marks and vowel points that Wiktionary shows but its page titles leave out
+const plain=w=>/^(ru|uk|be|bg)$/.test(L())?String(w||'').normalize('NFD').replace(/[\u0301\u0300]/g,'').normalize('NFC'):String(w||'');
+const frag=h=>{const d=new DOMParser().parseFromString('<div>'+h+'</div>','text/html').body.firstChild;d.querySelectorAll('style,script,link,sup.reference,.mw-empty-elt').forEach(x=>x.remove());return d};
+const txt=h=>{try{return (frag(h).textContent||'').replace(/\s+/g,' ').replace(/\s+([,.;:)])/g,'$1').replace(/\(\s+/g,'(').trim()}catch(e){return String(h).replace(/<[^>]+>/g,'').trim()}};
+// drop bracketed usage notes like "[with con ‘with’ …]" and keep each sense short
+const shortDef=t=>{t=t.replace(/\s*\[[^\]]*\]/g,'').trim();return t.length>90?t.slice(0,t.lastIndexOf(' ',88)>40?t.lastIndexOf(' ',88):88)+'…':t};
+async function wiktDefs(word){
+ for(const w of [...new Set([word,word.toLowerCase(),word.charAt(0).toUpperCase()+word.slice(1).toLowerCase()])]){
+  try{const r=await to(fetch('https://en.wiktionary.org/api/rest_v1/page/definition/'+encodeURIComponent(w.replace(/ /g,'_'))+'?redirect=true'),9000);
+   if(!r.ok)continue;const j=await r.json(),code=WIKT_CODE[L()]||L(),name=wiktName().toLowerCase();
+   let arr=j[code];if(!arr)for(const k in j){const a=(j[k]||[]).filter(e=>String(e.language).toLowerCase()===name);if(a.length){arr=a;break}}
+   if(arr)arr=arr.filter(e=>(e.definitions||[]).some(d=>txt(d.definition)));
+   if(arr&&arr.length)return{word:w,arr}}catch(e){}
+ }
+ return null;
+}
+const FORM_RX=/^(?:\([^)]*\)\s*)?(?:[\w/-]+\s+){0,8}?(?:plural|singular|form|participle|inflection|conjugation|tense|gerund|feminine|masculine|diminutive|comparative|superlative|imperative|genitive|dative|accusative|instrumental|locative|vocative|nominative|prepositional|person|spelling|romanization)\s+of\s/i;
+// If the tapped word is an inflected form ("plural of casa", "inflection of tener"), return the dictionary form.
+function baseOf(defHtml,form){
+ let d;try{d=frag(defHtml)}catch(e){return null}
+ const isForm=d.querySelector('.form-of-definition')||FORM_RX.test(txt(defHtml));if(!isForm)return null;
+ const a=d.querySelector('.form-of-definition-link a[title]')||[...d.querySelectorAll('a[title]')].filter(x=>!/^Appendix:|^Wiktionary:|^w:/.test(x.getAttribute('title'))).pop();
+ if(!a)return null;const t=plain(a.getAttribute('title')||a.textContent).trim();
+ return t&&norm(t)!==norm(form)?t:null;
+}
+async function lookupWord(form){
+ let d=await wiktDefs(form);if(!d)return null;
+ let lemma=d.word,base=null;
+ // decide from the first part of speech only, so "como" (like/as) isn't turned into "comer"
+ const first=d.arr[0],fdefs=(first.definitions||[]).filter(x=>txt(x.definition));
+ // "inflection of книга:" is followed by bare grammar labels ("genitive singular") – those don't count against it
+ const label=h=>{try{return ![...frag(h).querySelectorAll('a[title]')].some(a=>!/^Appendix:|^Wiktionary:/.test(a.getAttribute('title')))}catch(e){return false}};
+ if(fdefs.length&&baseOf(fdefs[0].definition,form)&&fdefs.every(x=>baseOf(x.definition,form)||label(x.definition)))base=baseOf(fdefs[0].definition,form);
+ let main=d;if(base){const b=await wiktDefs(base);if(b){main=b;lemma=b.word}else base=null}
+ const e=main.arr[0],defs=[...new Set((e.definitions||[]).flatMap(x=>shortDef(txt(x.definition)).split('; ')).filter(Boolean))];
+ let formNote='';if(base){const t0=txt(fdefs[0].definition),labs=fdefs.slice(1).filter(x=>label(x.definition)).map(x=>txt(x.definition));
+  formNote=(labs.length&&t0.includes(':')?t0.split(':')[0]+': '+labs.join('; '):t0).slice(0,160)}
+ return{lemma,pos:e.partOfSpeech||'',meaning:defs.slice(0,3).join('; '),grammar:formNote,all:main.arr.slice(0,3).map(x=>({pos:x.partOfSpeech,defs:(x.definitions||[]).map(y=>txt(y.definition)).filter(Boolean).slice(0,4)}))};
+}
+
+/* MyMemory mixes machine translation with a shared memory of human translations, and that memory contains junk
+   (it answers "Las casas son grandes." with "Thank you."). So: only accept matches for exactly this text with a
+   quality score, prefer its machine translation for sentences, and retry once without the final full stop. */
+const MM={zh:'zh-CN',no:'nb',he:'he'};
+let mmQuota=false;
+const clean=t=>String(t||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+async function mmGet(q,from,toL){
+ const r=await to(fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+(MM[from]||from)+'|'+(MM[toL]||toL)+(S.email?'&de='+encodeURIComponent(S.email):'')),9000);
+ const j=await r.json();
+ if(j.quotaFinished||/MYMEMORY WARNING|USED ALL AVAILABLE/i.test(j.responseData&&j.responseData.translatedText||'')){mmQuota=true;return []}
+ if(String(j.responseStatus)!=='200')return [];
+ const key=s=>clean(s).toLocaleLowerCase();
+ return (j.matches||[]).filter(m=>key(m.segment)===key(q)&&+m.quality>0&&clean(m.translation)&&key(m.translation)!==key(q))
+  .map(m=>({t:clean(m.translation),q:+m.quality,mt:m['created-by']==='MT!',n:+m['usage-count']||0}));
+}
+async function translate(text,from,toL){
+ text=clean(text).slice(0,450);if(!text||from===toL)return '';
+ try{
+  let m=await mmGet(text,from,toL);
+  if(!m.length&&/[.!?。！？]$/.test(text)&&!mmQuota)m=await mmGet(text.replace(/[.!?。！？]+$/,''),from,toL);
+  if(!m.length)return '';
+  const mt=m.find(x=>x.mt);if(mt)return mt.t;
+  return m.sort((a,b)=>b.q-a.q||b.n-a.n)[0].t;
+ }catch(e){return ''}
+}
+// a single word: the meaning most sources agree on, plus others only if at least two sources give them
+async function translateWord(word,from,toL){
+ word=clean(word);if(!word||from===toL)return '';
+ try{const m=await mmGet(word,from,toL);if(!m.length)return '';
+  const c=new Map();m.forEach((x,i)=>{const t=x.t.replace(/[.!?;,]+$/,''),k=t.toLocaleLowerCase();if(k.split(' ').length>4||t===t.toUpperCase()&&t.length>3)return;const o=c.get(k)||{t,n:0,mt:false,q:0,i};o.n++;o.mt=o.mt||x.mt;o.q=Math.max(o.q,x.q);c.set(k,o)});
+  const top=[...c.values()].sort((a,b)=>b.n-a.n||b.mt-a.mt||a.i-b.i);if(!top.length)return '';
+  return top.filter((x,i)=>i===0||x.n>=2).slice(0,3).map(x=>x.t).join(', ');
+ }catch(e){return ''}
+}
+// meaning in the native language: translate Wiktionary's English senses (more reliable than translating the bare word)
+async function nativeMeaning(info,form,from,toL){
+ if(toL==='en')return info.meaning?'':translateWord(info.lemma||form,from,'en');
+ // first two senses, each without its explanation ("eye, organ that is sensitive…" → "eye")
+ if(info.meaning){const t=await translate(info.meaning.split('; ').slice(0,2).map(x=>x.length>25?x.split(/,\s| \(/)[0]:x).join('; '),'en',toL);if(t)return t}
+ return translateWord(info.lemma||form,from,toL);
+}
+
+/* speech: pick a voice for the language, read long texts sentence by sentence (long single utterances stall) */
+const SPEECH={no:'nb-NO',zh:'zh-CN',tl:'fil-PH',he:'he-IL',sr:'sr-RS',ms:'ms-MY'};
+function voiceFor(){const want=(SPEECH[L()]||L()).toLowerCase(),base=want.split('-')[0],vs=speechSynthesis.getVoices();
+ const ok=v=>{const l=(v.lang||'').toLowerCase().replace('_','-');return l===want||l.split('-')[0]===base||(base==='nb'&&/^no/.test(l))||(base==='fil'&&/^tl/.test(l))};
+ return vs.filter(ok).sort((a,b)=>(b.localService-a.localService)||((b.lang||'').toLowerCase()===want)-((a.lang||'').toLowerCase()===want))[0]||null}
+function speak(text){
+ try{
+  const v=voiceFor();
+  if(!v&&speechSynthesis.getVoices().length){toast(`This device has no ${LN(L())} voice. On iPhone: Settings → Accessibility → Spoken Content → Voices. On Mac: System Settings → Accessibility → Spoken Content.`);return}
+  speechSynthesis.cancel();
+  const parts=String(text).length>180?(String(text).match(/[^.!?…。！？\n]+[.!?…。！？]*\s*/g)||[text]):[text];
+  for(const p of parts){if(!p.trim())continue;const u=new SpeechSynthesisUtterance(p.trim());u.lang=v?v.lang:(SPEECH[L()]||L());if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}
+ }catch(e){toast('Your browser can\'t read this language aloud.')}
+}
+function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:type||'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ---------- views ---------- */
+function render(){
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===V.v));
+ if(!S.lang&&V.v!=='setup')V={v:'setup',first:true};
+ const f={mine:mineV,review:reviewV,learn:learnV,words:wordsV,setup:setupV}[V.v]||mineV;
+ $('app').innerHTML=f();
+ if(V.v!=='mine')closeSheet();
+}
+
+function setupV(){
+ return `<h1>${V.first?'Welcome to Wordmine':'Setup'}</h1>
+ <p>${V.first?'Pick the language you want to learn. You can learn several – your words and cards are kept apart for each one.':'Your languages and settings.'}</p>
+ <div class=card><label>I'm learning<br><select id=suLang>${LANGS.map(([c,n])=>`<option value="${c}" ${S.lang===c?'selected':''}>${n}</option>`).join('')}</select></label>
+ <p></p><label>My native language (meanings and explanations)<br><select id=suNat>${NAT.map(([c,n])=>`<option value="${c}" ${S.native===c?'selected':''}>${n}</option>`).join('')}</select></label>
+ <p></p><label>Email for more free translations <span class=mu>(optional)</span><br><input id=suMail type=email autocomplete=email value="${esc(S.email||'')}" placeholder="you@example.com"></label>
+ <p class=mu><small>Translations come from MyMemory: 5,000 characters a day for free, or 50,000 if you add an email address. It is sent only to MyMemory, so they can contact you about heavy use.</small></p>
+ <button class=p data-a=suSave>${V.first?'Start':'Save'}</button></div>
+ <div class=card><h3>How it works</h3><p><b>Mine:</b> paste any text – an article, song lyrics you own, a chat – or load a subtitle file (.srt or .vtt). Tap a word to see what it means in that sentence, hear it, and save it as a flashcard.<br><b>Review:</b> your flashcards come back just before you'd forget them. You can also copy them into Anki.<br><b>Learn:</b> check your level, drill your own words, and find free grammar guides for your language.</p>
+ <p class=mu>Meanings come from Wiktionary and translations from MyMemory, both free. Everything is saved in this browser – use Backup below to move it to another device.</p></div>
+ <div class=card><h3>Backup</h3><p class=mu>Your words and cards live in this browser only. Save a backup now and then, and load it on another device. ${S.backupAt?'Last backup: '+new Date(S.backupAt).toLocaleDateString()+'.':'No backup saved yet.'}</p>
+ <p class=mu><small>On iPhone, add Wordmine to your Home Screen (Share → Add to Home Screen) and open it from there. Safari can clear a website's saved data if you don't open it for a week, but not a Home Screen app's.</small></p><div class=row><button data-a=bkSave>Save backup file</button><label class=row style="cursor:pointer"><span class=pill>Load backup…</span><input id=bkIn type=file accept=".json,application/json" hidden></label></div></div>
+ ${S.lang?`<div class=card><h3>Your data</h3><p class=mu>${Object.keys(S.words).map(k=>`${esc(LN(k))}: ${Object.keys(S.words[k]).length} words, ${S.cards.filter(c=>c.lang===k).length} cards`).join(' · ')||'Nothing saved yet.'}</p><button data-a=wipe>Delete everything for ${esc(LN(L()))}</button></div>`:''}`;
+}
+
+function mineV(){
+ const t=V.text;
+ if(!t){
+  const mine=S.texts.filter(x=>x.lang===L());
+  return `<h1>Mine ${esc(LN(L()))}</h1>
+  <div class=card><label for=pasteBox><b>Paste a text</b> <span class=mu>or load a subtitle file</span></label>
+  <textarea id=pasteBox rows=7 placeholder="Paste an article, a dialogue, subtitles…"></textarea>
+  <div class=row style="margin-top:10px"><input id=pasteTitle placeholder="Title (optional)" style="flex:1 1 200px"><button class=p data-a=readPaste>Read it</button><label class=row style="cursor:pointer"><span class=pill>📄 Load .srt / .vtt / .txt</span><input id=fileIn type=file accept=".srt,.vtt,.txt,text/plain" hidden></label></div>
+  <p class=mu><small>Tip: subtitles for many videos can be downloaded as .srt files. Load them here and mine the episode before or after watching.</small></p></div>
+  ${mine.length?`<h2>Your texts</h2><div class=lib>${mine.slice().reverse().map(x=>{const p=comp(x.text);return `<button data-a=openText data-id="${x.id}"><b>${esc(x.title)}</b> <span class=mu>· ${p.pct}% known · ${new Date(x.at).toLocaleDateString()}</span></button>`}).join('')}</div>`:''}`;
+ }
+ const p=comp(t.text);
+ return `<div class=row style="justify-content:space-between;margin-top:14px"><button data-a=backLib>← Texts</button><span class=row><button data-a=speakAll>🔊 Read aloud</button><button data-a=allKnown>✓ Mark the rest as known</button></span></div>
+ <h2 style="margin-top:12px">${esc(t.title)}</h2>
+ <div class=meter><b id=pct>${p.pct}%</b><div style="flex:1"><div class=bar><i id=pbar style="width:${p.pct}%"></i></div><small class=mu id=pinfo>${p.info}</small></div></div>
+ <div class=reader id=reader>${tokens(t.text).map((x,i)=>x.w?`<span class="w ${stOf(x.t)}" tabindex=0 data-i="${i}">${esc(x.t)}</span>`:esc(x.t)).join('')}</div>
+ <p class=mu><small><span class="w n">pink</span> new · <span class="w l">yellow</span> learning · plain = known. Tap a word.</small></p>`;
+}
+function comp(text){
+ const ws=tokens(text).filter(x=>x.w);let k=0,l=0,n=0;const seen=new Set();
+ for(const x of ws){const s=stOf(x.t);if(s==='k'||s==='i')k++;else if(s==='l')l++;else{n++;seen.add(norm(x.t))}}
+ const tot=ws.length||1,pct=Math.round(100*(k+l)/tot);
+ return{pct,info:`${k} known · ${l} learning · ${seen.size} new word${seen.size===1?'':'s'}`};
+}
+function refreshReader(){
+ const r=$('reader');if(!r||!V.text)return;
+ const tk=tokens(V.text.text);
+ r.querySelectorAll('.w').forEach(el=>{const x=tk[+el.dataset.i];el.className='w '+stOf(x.t)+(V.sel===+el.dataset.i?' sel':'')});
+ const p=comp(V.text.text);$('pct').textContent=p.pct+'%';$('pbar').style.width=p.pct+'%';$('pinfo').textContent=p.info;
+}
+
+/* word sheet */
+function closeSheet(){$('sheet').innerHTML='';document.body.style.paddingBottom='';if(V.sel!=null){V.sel=null;refreshReader()}}
+// keep the tapped word visible above the panel, so the next word can be tapped straight away
+function fitSheet(){const sh=document.querySelector('.sheet');if(!sh)return;document.body.style.paddingBottom=sh.offsetHeight+'px';const el=document.querySelector('.w.sel');if(el){const r=el.getBoundingClientRect(),room=innerHeight-sh.offsetHeight;if(r.bottom>room-12||r.top<0)scrollBy({top:r.top-room/2,behavior:'smooth'})}}
+async function openWord(i){
+ const tk=tokens(V.text.text);const x=tk[i];if(!x)return;
+ let pos=0;for(let j=0;j<i;j++)pos+=tk[j].t.length;
+ const sent=sentenceAround(V.text.text,pos),form=x.t,key=L()+'|'+norm(form)+'|'+sent.slice(0,120);
+ V.sel=i;refreshReader();
+ const W0={form,sent,key,info:S.dict[key]||null,err:null,loading:!S.dict[key]};
+ V.word=W0;drawSheet();
+ if(W0.info)return;
+ try{
+  mmQuota=false;
+  const [d,tr]=await Promise.all([lookupWord(form),translate(sent,L(),S.native)]);
+  const info=d||{lemma:form,pos:'',meaning:'',grammar:''};
+  info.translation=tr;
+  // short meaning in the native language too (Wiktionary is in English)
+  info.native=await nativeMeaning(info,form,L(),S.native);
+  // don't cache a half-empty result caused by the daily limit – try again tomorrow
+  if((info.meaning||info.native||tr)&&!mmQuota){S.dict[key]=info;save()}
+  if(V.word===W0){W0.info=info;W0.loading=false;
+   if(!info.meaning&&!info.native)W0.err='No dictionary entry found – type the meaning yourself, or open Wiktionary below.';
+   if(mmQuota)W0.err=(W0.err?W0.err+' ':'')+'Today\'s free translations are used up, so translations are missing until tomorrow.'+(S.email?'':' Adding your email in Setup gives 10 times more.');
+   drawSheet()}
+ }catch(e){if(V.word===W0){W0.loading=false;W0.err='Looking it up didn\'t work – check your internet connection.';drawSheet()}}
+}
+function drawSheet(){
+ const w=V.word;if(!w)return;const st=stOf(w.form),inf=w.info,lem=inf&&inf.lemma||w.form;
+ const has=S.cards.some(c=>c.lang===L()&&norm(c.lemma)===norm(lem));
+ const links=`<a href="https://en.wiktionary.org/wiki/${encodeURIComponent(lem.replace(/ /g,'_'))}#${encodeURIComponent(wiktName().replace(/ /g,'_'))}" target=_blank rel=noopener>Wiktionary</a> · <a href="https://translate.google.com/?sl=${L()}&tl=${S.native}&text=${encodeURIComponent(w.sent)}" target=_blank rel=noopener>Google Translate</a>`;
+ $('sheet').innerHTML=`<div class=sheet role=dialog aria-label="Word"><div class=wrap>
+ <div class=row style="justify-content:space-between"><span class=row><span class=hw>${esc(lem)}</span><button data-a=say aria-label="Hear the word">🔊</button></span><button data-a=closeSheet aria-label=Close>✕</button></div>
+ ${inf?`<div class=pos>${esc(inf.pos||'')}${norm(lem)!==norm(w.form)?' · seen as <b>'+esc(w.form)+'</b>':''}</div>${inf.native?`<p style="font-size:21px;margin:8px 0"><b>${esc(inf.native)}</b></p>`:''}${inf.meaning?`<p style="margin:6px 0">${esc(inf.meaning)}</p>`:''}${inf.grammar?`<p class=mu>${esc(inf.grammar)}</p>`:''}`:''}${w.loading?'<p class=mu>Looking it up…</p>':w.err?`<p class=mu>${esc(w.err)}</p>`:''}
+ ${!w.loading?`<label><small class=mu>Meaning on your card (you can edit it)</small><input id=manMean value="${esc(inf?(inf.native||inf.meaning||''):'')}" placeholder="e.g. house"></label>`:''}
+ <p style="margin:10px 0 4px">“${esc(w.sent)}”</p>${inf&&inf.translation?`<p class=mu style="margin-top:0">${esc(inf.translation)}</p>`:''}
+ <div class=row style="margin-top:10px">${has?'<span class=pill>✓ Already a flashcard</span>':`<button class=a data-a=addCard>＋ Add flashcard</button>`}<button data-a=setSt data-s=k class="${st==='k'?'p':''}">I know it</button><button data-a=setSt data-s=l class="${st==='l'?'p':''}">Learning</button><button data-a=setSt data-s=i>Ignore</button></div>
+ <p class=mu><small>${links}</small></p></div></div>`;
+ fitSheet();
+}
+
+/* review */
+function due(){return S.cards.filter(c=>c.lang===L()&&c.due<=now()).sort((a,b)=>a.due-b.due)}
+function reviewV(){
+ const all=S.cards.filter(c=>c.lang===L()),d=due();
+ if(V.rv&&V.rv.c){const c=V.rv.c,show=V.rv.show;
+  const sent=esc(c.s).replace(new RegExp(esc(c.w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),m=>`<mark>${m}</mark>`);
+  return `<div class=row style="justify-content:space-between;margin-top:14px"><button data-a=rvStop>← Stop</button><span class=mu>${d.length} due</span></div>
+  <div class="card fc"><div class=big>${esc(c.lemma)}</div><div class=sent>${sent}</div><button data-a=sayCard style="margin-top:10px">🔊</button>
+  ${show?`<hr style="border:0;border-top:2px solid var(--line);margin:18px 0"><p style="font-size:21px"><b>${esc(c.def||'')}</b></p>${c.gr?`<p class=mu>${esc(c.gr)}</p>`:''}${c.tr?`<p>${esc(c.tr)}</p>`:''}`:''}</div>
+  ${show?`<div class=grade><button data-a=grade data-g=0>Again</button><button data-a=grade data-g=1>Hard</button><button class=p data-a=grade data-g=2>Good</button><button data-a=grade data-g=3>Easy</button></div>`:`<button class=p style="width:100%" data-a=rvShow>Show answer</button>`}`;
+ }
+ const nag=all.length>=20&&now()-(S.backupAt||0)>14*DAY?`<div class=card style="border:2px solid var(--acc)"><b>Time for a backup.</b> <span class=mu>Your ${all.length} cards are only stored in this browser.</span> <button data-a=bkSave>Save backup file</button></div>`:'';
+ return `${nag}<h1>Review</h1>
+ <div class=card><div class=row style="gap:28px"><div><div class=big-n>${d.length}</div><small class=mu>due now</small></div><div><div class=big-n>${all.length}</div><small class=mu>flashcards</small></div><div><div class=big-n>${all.filter(c=>c.ivl>=21).length}</div><small class=mu>well known</small></div></div>
+ <div class=row style="margin-top:14px">${d.length?'<button class=p data-a=rvStart>Start review</button>':'<span class=mu>Nothing due – mine some new words or come back later.</span>'}</div></div>
+ <div class=card><h3>Use your cards in Anki</h3><p class=mu>Columns: word · meaning · sentence · translation. In Anki: File → Import, pick the file or paste, choose "Tab" as the separator.</p><div class=row><button data-a=ankiFile>Download for Anki</button><button data-a=ankiCopy>Copy for Anki</button></div></div>`;
+}
+function grade(c,g){
+ if(g===0){c.ivl=0;c.ease=Math.max(1.3,(c.ease||2.5)-.2);c.due=now()+10*60e3;c.lapses=(c.lapses||0)+1}
+ else{const base=c.ivl||0;let iv=g===1?Math.max(1,base*1.2):g===2?(base?base*(c.ease||2.5):1):(base?base*(c.ease||2.5)*1.3:4);
+  c.ease=Math.min(3,Math.max(1.3,(c.ease||2.5)+(g===1?-.15:g===3?.15:0)));c.ivl=Math.round(iv*10)/10;c.due=now()+c.ivl*DAY}
+ c.reps=(c.reps||0)+1;
+}
+function ankiText(){return S.cards.filter(c=>c.lang===L()).map(c=>[c.lemma,c.def||'',c.s||'',c.tr||''].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')).join('\n')}
+
+/* words */
+function wordsV(){
+ const cs=S.cards.filter(c=>c.lang===L()),q=(V.q||'').toLowerCase();
+ const rows=cs.filter(c=>!q||(c.lemma+' '+c.def).toLowerCase().includes(q)).slice().reverse();
+ const st=Object.values(W());
+ return `<h1>Your words</h1><p class=mu>${st.filter(x=>x==='k').length} known · ${st.filter(x=>x==='l').length} learning · ${cs.length} flashcards</p>
+ <input id=wq placeholder="Search your flashcards" value="${esc(V.q||'')}">
+ <div class=scroll><table class=list><thead><tr><th>Word</th><th>Meaning</th><th>Next review</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr><td><b>${esc(c.lemma)}</b></td><td>${esc(c.def||'')}</td><td>${c.due<=now()?'due':Math.max(1,Math.round((c.due-now())/DAY))+' d'}</td><td><button data-a=delCard data-id="${c.id}" aria-label="Delete ${esc(c.lemma)}">✕</button></td></tr>`).join('')||'<tr><td colspan=4 class=mu>No flashcards yet.</td></tr>'}</tbody></table></div>`;
+}
+
+/* learn */
+const CAN={
+ A1:['I can understand very simple phrases about myself, my family and things around me, when people speak slowly.','I can read single familiar words and very simple sentences, e.g. on signs or posters.','I can introduce myself and ask and answer simple questions about where I live and people I know.','I can fill in a simple form with my name, nationality and address.'],
+ A2:['I can understand phrases about everyday things – shopping, family, work – and the main point of short, clear messages.','I can read short, simple texts and find information in ads, menus and timetables.','I can handle short everyday exchanges, like ordering food or asking the way.','I can write short notes and a simple personal message.'],
+ B1:['I can follow the main points of clear speech on familiar topics and many TV programmes when people speak fairly slowly.','I can understand everyday texts and the description of events and feelings in personal messages.','I can deal with most situations while travelling and talk about experiences, plans and opinions.','I can write simple connected texts on familiar topics.'],
+ B2:['I can follow longer talks and most TV news and films in standard language.','I can read articles and reports where writers take a position.','I can talk with native speakers with fluency and spontaneity, without strain on either side.','I can write clear, detailed texts giving reasons for and against a view.'],
+ C1:['I can understand long speech even when it isn\'t clearly structured, and most films without effort.','I can understand long, complex texts and notice differences in style.','I can express myself fluently and flexibly for social, study and work purposes.','I can write well-structured, detailed texts on complex subjects.'],
+ C2:['I have no difficulty understanding any kind of spoken language, even at native speed.','I can read virtually all forms of written language, including abstract or complex texts.','I can take part effortlessly in any conversation and convey fine shades of meaning.','I can write complex letters, reports or articles in an appropriate style.']};
+function learnV(){
+ const ls=LS(),cs=S.cards.filter(c=>c.lang===L());
+ if(V.cz)return clozeV();
+ if(V.sa)return saV();
+ const known=Object.values(W()).filter(x=>x==='k'||x==='l').length;
+ const vocab=known<300?'A1':known<1000?'A2':known<2500?'B1':known<5000?'B2':known<9000?'C1':'C2';
+ const nm=LN(L()).split(' (')[0],wb='https://en.wikibooks.org/wiki/'+encodeURIComponent(nm.replace(/ /g,'_'));
+ return `<h1>Learn ${esc(LN(L()))}</h1>
+ <div class=card><h3>Your level</h3>${ls.level?`<p>From your self-check: <b style="font-size:24px">${esc(ls.level)}</b> <span class=mu>(${new Date(ls.levelAt).toLocaleDateString()})</span></p>`:'<p>Tick what you can already do – 24 statements based on the Council of Europe\'s CEFR levels. Takes 3 minutes.</p>'}
+ <p class=mu>Words you know or are learning: <b>${known}</b> – roughly the vocabulary of <b>${vocab}</b>. (A very rough guide: around 1,000 words for A2, 2,500 for B1, 5,000 for B2.)</p>
+ <button class=${ls.level?'':'p'} data-a=saStart>${ls.level?'Check again':'Check my level'}</button></div>
+ <div class=card><h3>Drills with your words</h3><p class=mu>Built from the flashcards you saved – no internet needed.</p>
+ ${cs.length>=4?`<div class=row><button class=p data-a=czStart>Fill the gap</button><button data-a=mtStart>Meaning → word</button><button data-a=lsStart>Listen → word</button></div>`:'<p>Save at least 4 flashcards first.</p>'}</div>
+ <div class=card><h3>Grammar</h3><p>Free, in-depth grammar guides for ${esc(nm)}:</p>
+ <p><a href="${wb}" target=_blank rel=noopener>${esc(nm)} on Wikibooks</a> – a free textbook with lessons and grammar tables.<br>
+ <a href="https://en.wiktionary.org/wiki/Category:${encodeURIComponent(nm)}_grammar" target=_blank rel=noopener>${esc(nm)} grammar on Wiktionary</a> – tables for every word you tap.<br>
+ <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(nm+' grammar lesson')}" target=_blank rel=noopener>Video grammar lessons on YouTube</a></p>
+ <p class=mu><small>Tip: when you tap a word in Mine, its Wiktionary page shows the full conjugation or declension table.</small></p></div>`;
+}
+function saV(){const sa=V.sa;
+ return `<div class=row style="justify-content:space-between;margin-top:14px"><b>What can you already do?</b><button data-a=saBack>Back</button></div>
+ ${LEVELS.map(l=>`<div class=card><h3>${l}</h3>${CAN[l].map((t,i)=>`<label class=row style="align-items:flex-start;gap:10px;margin:8px 0;cursor:pointer"><input type=checkbox data-sa="${l}${i}" ${sa[l+i]?'checked':''} style="width:24px;height:24px;flex:none"><span>${esc(t)}</span></label>`).join('')}</div>`).join('')}
+ <button class=p style="width:100%" data-a=saDone>See my level</button><p class=mu><small>Based on the Council of Europe's self-assessment grid for the CEFR, in our own words.</small></p>`;
+}
+function clozeV(){const z=V.cz;
+ if(z.kind&&z.i<z.q.length){const q=z.q[z.i];return `<div class=row style="justify-content:space-between;margin-top:14px"><b>${z.i+1} of ${z.q.length}</b><button data-a=czBack>Stop</button></div><div class=card>${z.kind==='ls'?'<p>Listen and pick the word.</p><button data-a=lsPlay>🔊 Play again</button>':`<p style="font-size:22px"><b>${esc(q.gap)}</b></p>`}${q.opts.map(o=>`<button class="opt ${z.a!=null?(o===q.ans?'right':o===z.a?'wrong':''):''}" data-a=czAns data-o="${esc(o)}" ${z.a!=null?'disabled':''}>${esc(o)}</button>`).join('')}${z.a!=null?'<button class=p data-a=czNext>Next</button>':''}</div>`}
+ if(z.i>=z.q.length)return `<h1>${z.ok} of ${z.q.length} right</h1><div class=row><button class=p data-a=czStart>Again</button><button data-a=czBack>Back</button></div>`;
+ const q=z.q[z.i];
+ return `<div class=row style="justify-content:space-between;margin-top:14px"><b>${z.i+1} of ${z.q.length}</b><button data-a=czBack>Stop</button></div><div class=card><p style="font-size:20px">${esc(q.gap)}</p>${q.tr?`<p class=mu>${esc(q.tr)}</p>`:''}${q.opts.map(o=>`<button class="opt ${z.a!=null?(o===q.ans?'right':o===z.a?'wrong':''):''}" data-a=czAns data-o="${esc(o)}" ${z.a!=null?'disabled':''}>${esc(o)}</button>`).join('')}${z.a!=null?'<button class=p data-a=czNext>Next</button>':''}</div>`;
+}
+
+/* ---------- actions ---------- */
+const A={
+ suSave:()=>{const was=S.lang;S.lang=$('suLang').value;S.native=$('suNat').value;S.email=($('suMail').value||'').trim();seg();fillLang();save();V={v:'mine'};if(!was)toast('Paste a text to start.');render()},
+ wipe:()=>{if(V.sure!=='wipe'){V.sure='wipe';toast('Tap again to really delete everything for '+LN(L()));return}const l=L();delete S.words[l];delete S.learn[l];S.cards=S.cards.filter(c=>c.lang!==l);S.texts=S.texts.filter(t=>t.lang!==l);V.sure=null;save();render();toast('Deleted.')},
+ readPaste:()=>{const tx=$('pasteBox').value.trim();if(!tx)return toast('Paste some text first.');const t={id:'t'+now(),lang:L(),title:$('pasteTitle').value.trim()||tx.slice(0,40).replace(/\s+/g,' ')+'…',text:tx.slice(0,40000),at:now()};S.texts.push(t);if(S.texts.length>60)S.texts.shift();save();V={v:'mine',text:t};render();scrollTo(0,0)},
+ openText:d=>{const t=S.texts.find(x=>x.id===d.id);if(t){V={v:'mine',text:t};render();scrollTo(0,0)}},
+ backLib:()=>{V={v:'mine'};render()},
+ allKnown:()=>{if(V.sure!=='all'){V.sure='all';return toast('Tap again: every pink word in this text becomes "known".')}V.sure=null;for(const x of tokens(V.text.text))if(x.w&&stOf(x.t)==='n')W()[norm(x.t)]='k';save();refreshReader();toast('Done.')},
+ speakAll:()=>speak(V.text.text.slice(0,1800)),
+ closeSheet:()=>closeSheet(),
+ say:()=>speak((V.word.info&&V.word.info.lemma)||V.word.form),
+ setSt:d=>{const w=V.word,f=norm(w.form);if(d.s==='k'&&stOf(w.form)==='k')delete W()[f];else W()[f]=d.s;if(w.info&&w.info.lemma)W()[norm(w.info.lemma)]=W()[f]||undefined;save();refreshReader();if(d.s==='k'||d.s==='i')closeSheet();else drawSheet()},
+ addCard:()=>{const w=V.word,inf=w.info||{},def=($('manMean')&&$('manMean').value.trim())||inf.native||inf.meaning||'';
+  S.cards.push({id:'c'+now()+Math.random().toString(36).slice(2,6),lang:L(),lemma:inf.lemma||w.form,w:w.form,s:w.sent,def,gr:inf.grammar||'',tr:inf.translation||'',due:now(),ivl:0,ease:2.5,reps:0,at:now()});
+  W()[norm(w.form)]='l';if(inf.lemma)W()[norm(inf.lemma)]='l';save();refreshReader();drawSheet();toast('Added to your flashcards.')},
+ rvStart:()=>{const d=due();if(!d.length)return;V.rv={c:d[0],show:false};render()},
+ rvShow:()=>{V.rv.show=true;render()},
+ rvStop:()=>{V.rv=null;render()},
+ sayCard:()=>speak(V.rv.c.lemma),
+ grade:d=>{grade(V.rv.c,+d.g);if(+d.g>=2&&V.rv.c.ivl>=21)W()[norm(V.rv.c.lemma)]='k';save();const n=due();V.rv=n.length?{c:n[0],show:false}:null;if(!n.length)toast('All done for now 🎉');render()},
+ ankiCopy:async()=>{try{await navigator.clipboard.writeText(ankiText());toast('Copied – paste it into Anki\'s import.')}catch(e){toast('Copy was blocked by the browser.')}},
+ ankiFile:()=>download('wordmine-'+L()+'.txt',ankiText()),
+ delCard:d=>{S.cards=S.cards.filter(c=>c.id!==d.id);save();render()},
+ saStart:()=>{V.sa={...(LS().sa||{})};render();scrollTo(0,0)},
+ saBack:()=>{V.sa=null;render()},
+ saDone:()=>{const sa=V.sa;let lvl='Pre-A1';for(const l of LEVELS){if(CAN[l].filter((_,i)=>sa[l+i]).length>=3)lvl=l;else break}const ls=LS();ls.sa=sa;ls.level=lvl;ls.levelAt=now();save();V.sa=null;render();toast('Your level: '+lvl)},
+ mtStart:()=>{const cs=shuf(S.cards.filter(c=>c.lang===L()&&c.def)),pool=[...new Set(S.cards.filter(c=>c.lang===L()).map(c=>c.lemma))];if(cs.length<4)return toast('Save at least 4 flashcards with meanings first.');V.cz={kind:'mt',i:0,ok:0,a:null,q:cs.slice(0,10).map(c=>({gap:c.def,ans:c.lemma,opts:shuf([c.lemma,...shuf(pool.filter(x=>x!==c.lemma)).slice(0,3)])}))};render()},
+ lsStart:()=>{const cs=shuf(S.cards.filter(c=>c.lang===L())),pool=[...new Set(cs.map(c=>c.lemma))];if(cs.length<4)return toast('Save at least 4 flashcards first.');V.cz={kind:'ls',i:0,ok:0,a:null,q:cs.slice(0,10).map(c=>({ans:c.lemma,opts:shuf([c.lemma,...shuf(pool.filter(x=>x!==c.lemma)).slice(0,3)])}))};render();speak(V.cz.q[0].ans)},
+ lsPlay:()=>speak(V.cz.q[V.cz.i].ans),
+ bkSave:()=>{S.backupAt=now();save();download('wordmine-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S),'application/json');render()},
+ czStart:()=>{const cs=S.cards.filter(c=>c.lang===L()&&c.s&&c.s.toLowerCase().includes(String(c.w||c.lemma).toLowerCase()));const pool=[...new Set(cs.map(c=>c.w||c.lemma))];
+  const q=shuf(cs).slice(0,10).map(c=>{const ans=c.w||c.lemma,rx=new RegExp(ans.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');return{gap:c.s.replace(rx,'_____'),tr:c.tr,ans,opts:shuf([ans,...shuf(pool.filter(x=>x!==ans)).slice(0,3)])}});
+  if(q.length<1)return toast('Save some flashcards with sentences first.');V.cz={q,i:0,ok:0,a:null};render()},
+ czAns:d=>{const z=V.cz;z.a=d.o;if(d.o===z.q[z.i].ans)z.ok++;render()},
+ czNext:()=>{V.cz.i++;V.cz.a=null;render();if(V.cz.kind==='ls'&&V.cz.i<V.cz.q.length)speak(V.cz.q[V.cz.i].ans)},
+ czBack:()=>{V.cz=null;render()}
+};
+
+/* ---------- wiring ---------- */
+function fillLang(){$('langSel').innerHTML=LANGS.map(([c,n])=>`<option value="${c}" ${S.lang===c?'selected':''}>${n}</option>`).join('')}
+document.addEventListener('click',e=>{
+ const nb=e.target.closest('#nav button');if(nb){V={v:nb.dataset.v};render();return}
+ const w=e.target.closest('.w[data-i]');if(w){openWord(+w.dataset.i);return}
+ const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){A[b.dataset.a](b.dataset,b,e)}
+});
+document.addEventListener('keydown',e=>{const w=e.target.closest&&e.target.closest('.w[data-i]');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openWord(+w.dataset.i)}if(e.key==='Escape')closeSheet()});
+document.addEventListener('input',e=>{if(e.target.id==='wq'){V.q=e.target.value;const p=e.target.selectionStart;render();const n=$('wq');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='langSel'){S.lang=e.target.value;seg();save();V={v:V.v==='setup'?'mine':V.v};render()}
+ if(e.target.dataset&&e.target.dataset.sa&&V.sa){V.sa[e.target.dataset.sa]=e.target.checked}
+ if(e.target.id==='bkIn'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(String(r.result));if(!x||typeof x!=='object'||!x.words)throw 0;S={...blank(),...x};save();seg();fillLang();render();toast('Backup loaded.')}catch(err){toast('That file isn\'t a Wordmine backup.')}};r.readAsText(f)}
+ if(e.target.id==='fileIn'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('pasteBox').value=parseSubs(String(r.result),f.name);$('pasteTitle').value=f.name.replace(/\.[^.]+$/,'');toast('Loaded – tap "Read it".')};r.readAsText(f)}
+});
+
+function init(){
+ try{const x=JSON.parse(localStorage.getItem('wordmine')||'null');if(x)S={...blank(),...x}}catch(e){}
+ loaded=true;seg();fillLang();render();
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+}
+init();
+}
+</script>
+</body>
+</html>
