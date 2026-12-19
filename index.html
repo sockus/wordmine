@@ -64,6 +64,13 @@ table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}td,th{bor
 .list td{font-size:15px}.pill{border-radius:999px;padding:2px 10px;font-size:13px;background:var(--main2)}
 .big-n{font-size:40px;font-weight:800;color:var(--main);line-height:1}
 .scroll{overflow-x:auto}
+.lesson p{font-size:17px}.lesson table{font-size:15px}.lesson td,.lesson th{white-space:nowrap}
+.tip{background:var(--main2);border-left:4px solid var(--main);border-radius:10px;padding:10px 14px;margin:12px 0}
+.exs{background:var(--card);border-radius:14px;padding:6px 12px;margin:12px 0}.exl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.exl:last-child{border-bottom:0}
+.exl .say{min-height:36px;padding:4px 8px;flex:none}.tg{font-size:19px;font-weight:500}.py{color:var(--main);font-size:15px}
+.ex{background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0}.qq{font-size:18px;margin:4px 0 10px}.gapmark{color:var(--main);font-weight:700}
+.ex .ok{color:var(--ok)}.ex .bad{color:var(--no)}.ex p.ok,.ex p.bad{margin:10px 0 0}.ex p.ok b,.ex p.bad b{color:inherit}
+.tile{min-height:40px;padding:6px 12px;font-size:18px}.ordline{min-height:44px;border-bottom:2px dashed var(--line);font-size:19px;padding:6px 2px;margin-bottom:8px}
 </style>
 <main class="wrap" id="app"><p class="mu">Loading…</p></main>
 <div id="sheet"></div>
@@ -356,12 +363,14 @@ const CAN={
  C2:['I have no difficulty understanding any kind of spoken language, even at native speed.','I can read virtually all forms of written language, including abstract or complex texts.','I can take part effortlessly in any conversation and convey fine shades of meaning.','I can write complex letters, reports or articles in an appropriate style.']};
 function learnV(){
  const ls=LS(),cs=S.cards.filter(c=>c.lang===L());
+ if(V.co)return V.co.id?lessonV():courseMapV();
  if(V.cz)return clozeV();
  if(V.sa)return saV();
  const known=Object.values(W()).filter(x=>x==='k'||x==='l').length;
  const vocab=known<300?'A1':known<1000?'A2':known<2500?'B1':known<5000?'B2':known<9000?'C1':'C2';
  const nm=LN(L()).split(' (')[0],wb='https://en.wikibooks.org/wiki/'+encodeURIComponent(nm.replace(/ /g,'_'));
  return `<h1>Learn ${esc(LN(L()))}</h1>
+ ${courseCard()}
  <div class=card><h3>Your level</h3>${ls.level?`<p>From your self-check: <b style="font-size:24px">${esc(ls.level)}</b> <span class=mu>(${new Date(ls.levelAt).toLocaleDateString()})</span></p>`:'<p>Tick what you can already do – 24 statements based on the Council of Europe\'s CEFR levels. Takes 3 minutes.</p>'}
  <p class=mu>Words you know or are learning: <b>${known}</b> – roughly the vocabulary of <b>${vocab}</b>. (A very rough guide: around 1,000 words for A2, 2,500 for B1, 5,000 for B2.)</p>
  <button class=${ls.level?'':'p'} data-a=saStart>${ls.level?'Check again':'Check my level'}</button></div>
@@ -384,6 +393,71 @@ function clozeV(){const z=V.cz;
  const q=z.q[z.i];
  return `<div class=row style="justify-content:space-between;margin-top:14px"><b>${z.i+1} of ${z.q.length}</b><button data-a=czBack>Stop</button></div><div class=card><p style="font-size:20px">${esc(q.gap)}</p>${q.tr?`<p class=mu>${esc(q.tr)}</p>`:''}${q.opts.map(o=>`<button class="opt ${z.a!=null?(o===q.ans?'right':o===z.a?'wrong':''):''}" data-a=czAns data-o="${esc(o)}" ${z.a!=null?'disabled':''}>${esc(o)}</button>`).join('')}${z.a!=null?'<button class=p data-a=czNext>Next</button>':''}</div>`;
 }
+
+/* ---------- grammar courses ----------
+   Each course is a separate file, courses/<lang>.js, loaded only when opened. It calls WM_COURSE({...}).
+   Lesson: {id, lvl, t:title, b:[blocks], q:[exercises]}
+   Blocks:   ['p',html] text · ['t',[[head...],[row...]...]] table · ['x',[[target,(pinyin,)translation]...]] examples · ['n',html] tip
+   Exercises: ['mc',question,[options],correctIndex,explain] · ['gap',sentence with ___,[accepted answers],hint,explain]
+              ['ord',prompt,[words in correct order],explain,(alternative orders as arrays)]
+   Course text is written by us (trusted), so it may contain <b>/<i>. */
+const COURSE_LANGS={de:'Deutsch',zh:'中文'};
+const COURSE_VER='1';
+const COURSES={};
+window.WM_COURSE=c=>{COURSES[c.lang]=c};
+function loadCourse(l){
+ if(COURSES[l]||!COURSE_LANGS[l])return Promise.resolve(COURSES[l]);
+ if(loadCourse[l])return loadCourse[l];
+ return loadCourse[l]=new Promise((ok,no)=>{const s=document.createElement('script');s.src='courses/'+l+'.js?v='+COURSE_VER;s.onload=()=>ok(COURSES[l]);s.onerror=()=>{loadCourse[l]=null;no()};document.head.appendChild(s)});
+}
+const UK={course:'Курс граматики',cont:'Продовжити',start:'Почати курс',all:'Усі уроки',back:'← До курсу',lessons:'уроків',done:'пройдено',ex:'Вправи',check:'Перевірити',right:'Правильно!',wrong:'Неправильно.',answer:'Правильна відповідь',next:'Наступний урок →',again:'Пройти вправи ще раз',score:'Результат',tap:'Натискайте слова в правильному порядку.',reset:'Почати знову',loading:'Завантаження курсу…',fail:'Не вдалося завантажити курс. Перевірте інтернет і спробуйте ще раз.',soon:'Цей рівень ще готується.',listen:'Прослухати',finishHint:'Виконайте всі вправи, щоб завершити урок.',lvlNames:{A1:'Початковий',A2:'Елементарний',B1:'Середній',B2:'Вище середнього',C1:'Просунутий'}};
+const CP=()=>{const ls=LS();return ls.course||(ls.course={done:{}})};
+const normAns=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/[.!?。！？]+$/,'').toLocaleLowerCase();
+const joinW=(ws,l)=>l==='zh'?ws.join(''):ws.join(' ').replace(/ ([,.!?;:])/g,'$1');
+function courseCard(){
+ if(!COURSE_LANGS[L()])return `<div class=card><h3>Grammar course</h3><p class=mu>A full grammar course (A1–C1, explained in Ukrainian) is available for German and Chinese. For ${esc(LN(L()))}, use the guides below.</p></div>`;
+ const c=COURSES[L()];
+ if(!c){loadCourse(L()).then(render,()=>{V.coErr=1;render()});return `<div class=card><h3>${UK.course}</h3><p class=mu>${V.coErr?UK.fail:UK.loading}</p></div>`}
+ const done=CP().done,n=c.lessons.length,d=c.lessons.filter(x=>done[x.id]!=null).length,nx=c.lessons.find(x=>done[x.id]==null);
+ return `<div class=card><h3>${UK.course}</h3><p class=mu>${esc(c.blurb||'')}</p>
+ <div class=meter><b>${d}/${n}</b><div style="flex:1"><div class=bar><i style="width:${Math.round(100*d/n)}%"></i></div><small class=mu>${d} ${UK.done} · ${n} ${UK.lessons}</small></div></div>
+ <div class=row>${nx?`<button class=p data-a=coOpen data-id="${nx.id}">${d?UK.cont:UK.start}: ${esc(nx.t)}</button>`:''}<button data-a=coMap>${UK.all}</button></div></div>`;
+}
+function courseMapV(){
+ const c=COURSES[L()];if(!c)return `<p class=mu>${UK.loading}</p>`;const done=CP().done;
+ return `<div class=row style="justify-content:space-between;margin-top:14px"><button data-a=coClose>← Learn</button></div><h1>${UK.course}</h1>
+ ${LEVELS.slice(0,5).map(l=>{const ls=c.lessons.filter(x=>x.lvl===l),dn=ls.filter(x=>done[x.id]!=null).length;
+  return `<div class=card><h3>${l} · ${UK.lvlNames[l]} <span class=mu style="font-weight:400;font-size:14px">${ls.length?dn+'/'+ls.length:''}</span></h3>${ls.length?`<div class=lib>${ls.map((x,i)=>`<button data-a=coOpen data-id="${x.id}">${done[x.id]!=null?'✅':'○'} <b>${i+1}. ${esc(x.t)}</b>${done[x.id]!=null?` <span class=mu>· ${done[x.id]}%</span>`:''}</button>`).join('')}</div>`:`<p class=mu>${UK.soon}</p>`}</div>`}).join('')}`;
+}
+function exState(les){const v=V.co;if(v.id!==les.id||!v.st){v.id=les.id;v.st=les.q.map(q=>({done:false,ok:false,val:'',pick:[],sh:q[0]==='ord'?shuf(q[2].map((_,i)=>i)):null}))}return v.st}
+function exHtml(les,q,i,st){
+ const s=st[i],res=s.done?`<p class=${s.ok?'ok':'bad'}><b>${s.ok?UK.right:UK.wrong}</b>${!s.ok?' '+UK.answer+': <b>'+esc(q[0]==='mc'?q[2][q[3]]:q[0]==='gap'?q[2][0]:joinW(q[2],L()))+'</b>.':''} ${q[0]==='ord'?(q[3]||''):(q[4]||'')}</p>`:'';
+ const num=`<div class=mu style="font-size:13px">${i+1}/${les.q.length}</div>`;
+ if(q[0]==='mc')return `<div class=ex>${num}<p class=qq>${q[1]}</p>${q[2].map((o,j)=>`<button class="opt ${s.done?(j===q[3]?'right':String(j)===s.val?'wrong':''):''}" data-a=coMc data-i=${i} data-o=${j} ${s.done?'disabled':''}>${esc(o)}</button>`).join('')}${res}</div>`;
+ if(q[0]==='gap')return `<div class=ex>${num}<p class=qq>${esc(q[1]).replace('___','<span class=gapmark>___</span>')}${q[3]?` <span class=mu>(${esc(q[3])})</span>`:''}</p><div class=row><input class=gapin data-i=${i} value="${esc(s.val)}" ${s.done?'disabled':''} autocapitalize=off autocomplete=off spellcheck=false style="flex:1 1 160px"><button class=p data-a=coGap data-i=${i} ${s.done?'disabled':''}>${UK.check}</button></div>${res}</div>`;
+ const picked=s.pick.map(k=>q[2][k]);
+ return `<div class=ex>${num}<p class=qq>${q[1]}</p><p class=mu><small>${UK.tap}</small></p><div class=ordline>${picked.length?esc(joinW(picked,L())):'&nbsp;'}</div>
+ <div class=row>${s.sh.map(k=>`<button class=tile data-a=coTile data-i=${i} data-k=${k} ${s.done||s.pick.includes(k)?'disabled':''}>${esc(q[2][k])}</button>`).join('')}</div>
+ ${s.done?'':`<div class=row style="margin-top:8px"><button data-a=coOrdReset data-i=${i}>${UK.reset}</button></div>`}${res}</div>`;
+}
+function blockHtml(b){
+ if(b[0]==='p')return `<p>${b[1]}</p>`;
+ if(b[0]==='n')return `<div class=tip>${b[1]}</div>`;
+ if(b[0]==='t')return `<div class=scroll><table>${b[1].map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`;
+ if(b[0]==='x')return `<div class=exs>${b[1].map(e=>`<div class=exl><button class=say data-a=coSay data-t="${esc(e[0])}" aria-label="${UK.listen}">🔊</button><div><div class=tg>${esc(e[0])}</div>${e.length>2?`<div class=py>${esc(e[1])}</div>`:''}<div class=mu>${esc(e[e.length-1])}</div></div></div>`).join('')}</div>`;
+ return '';
+}
+function lessonV(){
+ const c=COURSES[L()],les=c&&c.lessons.find(x=>x.id===V.co.id);if(!les)return courseMapV();
+ const st=exState(les),idx=c.lessons.indexOf(les),nx=c.lessons[idx+1],all=st.every(s=>s.done),sc=Math.round(100*st.filter(s=>s.ok).length/st.length);
+ const lvlIdx=c.lessons.filter(x=>x.lvl===les.lvl).indexOf(les)+1;
+ return `<div class=row style="justify-content:space-between;margin-top:14px"><button data-a=coMap>${UK.back}</button><span class=pill>${les.lvl} · ${lvlIdx}</span></div>
+ <article class=lesson lang=uk><h1 style="font-size:30px">${esc(les.t)}</h1>${les.b.map(blockHtml).join('')}</article>
+ <h2 style="margin-top:24px">${UK.ex}</h2>${les.q.map((q,i)=>exHtml(les,q,i,st)).join('')}
+ ${all?`<div class="card" style="text-align:center"><div class=big-n>${sc}%</div><p class=mu>${UK.score}</p><div class=row style="justify-content:center"><button data-a=coRetry>${UK.again}</button>${nx?`<button class=p data-a=coOpen data-id="${nx.id}">${UK.next}</button>`:''}</div></div>`:`<p class=mu><small>${UK.finishHint}</small></p>`}`;
+}
+function exFinish(les){const st=V.co.st;if(!st.every(s=>s.done))return;const sc=Math.round(100*st.filter(s=>s.ok).length/st.length),p=CP();p.done[les.id]=Math.max(p.done[les.id]||0,sc);p.last=les.id;save()}
+const curLes=()=>COURSES[L()].lessons.find(x=>x.id===V.co.id);
 
 /* ---------- actions ---------- */
 const A={
@@ -420,7 +494,16 @@ const A={
   if(q.length<1)return toast('Save some flashcards with sentences first.');V.cz={q,i:0,ok:0,a:null};render()},
  czAns:d=>{const z=V.cz;z.a=d.o;if(d.o===z.q[z.i].ans)z.ok++;render()},
  czNext:()=>{V.cz.i++;V.cz.a=null;render();if(V.cz.kind==='ls'&&V.cz.i<V.cz.q.length)speak(V.cz.q[V.cz.i].ans)},
- czBack:()=>{V.cz=null;render()}
+ czBack:()=>{V.cz=null;render()},
+ coMap:()=>{V.co={};render();scrollTo(0,0)},
+ coClose:()=>{V.co=null;render();scrollTo(0,0)},
+ coOpen:d=>{V.co={id:d.id};loadCourse(L()).then(()=>{render();scrollTo(0,0)})},
+ coSay:d=>speak(d.t),
+ coRetry:()=>{V.co.st=null;render()},
+ coMc:d=>{const les=curLes(),q=les.q[+d.i],s=V.co.st[+d.i];s.val=d.o;s.done=true;s.ok=+d.o===q[3];exFinish(les);render()},
+ coGap:d=>{const les=curLes(),q=les.q[+d.i],s=V.co.st[+d.i],el=document.querySelector(`.gapin[data-i="${d.i}"]`);s.val=el?el.value:s.val;if(!s.val.trim())return toast('Впишіть відповідь.');s.done=true;s.ok=q[2].some(a=>normAns(a)===normAns(s.val));exFinish(les);render()},
+ coTile:d=>{const les=curLes(),q=les.q[+d.i],s=V.co.st[+d.i];s.pick.push(+d.k);if(s.pick.length===q[2].length){const got=s.pick.map(k=>q[2][k]),ok=[q[2],...(q[4]||[])].some(a=>joinW(a,L())===joinW(got,L()));s.done=true;s.ok=ok;exFinish(les)}render()},
+ coOrdReset:d=>{V.co.st[+d.i].pick=[];render()}
 };
 
 /* ---------- wiring ---------- */
@@ -430,10 +513,10 @@ document.addEventListener('click',e=>{
  const w=e.target.closest('.w[data-i]');if(w){openWord(+w.dataset.i);return}
  const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){A[b.dataset.a](b.dataset,b,e)}
 });
-document.addEventListener('keydown',e=>{const w=e.target.closest&&e.target.closest('.w[data-i]');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openWord(+w.dataset.i)}if(e.key==='Escape')closeSheet()});
-document.addEventListener('input',e=>{if(e.target.id==='wq'){V.q=e.target.value;const p=e.target.selectionStart;render();const n=$('wq');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('keydown',e=>{const w=e.target.closest&&e.target.closest('.w[data-i]');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openWord(+w.dataset.i)}if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('gapin'))A.coGap(e.target.dataset)});
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('gapin')&&V.co&&V.co.st){V.co.st[+e.target.dataset.i].val=e.target.value;return}if(e.target.id==='wq'){V.q=e.target.value;const p=e.target.selectionStart;render();const n=$('wq');n.focus();n.setSelectionRange(p,p)}});
 document.addEventListener('change',e=>{
- if(e.target.id==='langSel'){S.lang=e.target.value;seg();save();V={v:V.v==='setup'?'mine':V.v};render()}
+ if(e.target.id==='langSel'){S.lang=e.target.value;seg();save();V={v:V.v==='setup'?'mine':V.v};V.coErr=0;render()}
  if(e.target.dataset&&e.target.dataset.sa&&V.sa){V.sa[e.target.dataset.sa]=e.target.checked}
  if(e.target.id==='bkIn'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(String(r.result));if(!x||typeof x!=='object'||!x.words)throw 0;S={...blank(),...x};save();seg();fillLang();render();toast('Backup loaded.')}catch(err){toast('That file isn\'t a Wordmine backup.')}};r.readAsText(f)}
  if(e.target.id==='fileIn'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('pasteBox').value=parseSubs(String(r.result),f.name);$('pasteTitle').value=f.name.replace(/\.[^.]+$/,'');toast('Loaded – tap "Read it".')};r.readAsText(f)}
